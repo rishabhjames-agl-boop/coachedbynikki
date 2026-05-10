@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coached by Nikki — Nutrition coaching for women</title>
+<meta name="description" content="Personalised nutrition, lifestyle and training coaching for women. Specialist support for PCOS, post-partum, and sustainable weight loss. 1,500+ women coached." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #FAFAFA;
+  --bg-alt: #F2F2F2;
+  --bg-dark: #0A0A0A;
+  --ink: #0A0A0A;
+  --ink-2: #1F1F1F;
+  --muted: #6B6B6B;
+  --muted-2: #A0A0A0;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-light: rgba(0, 0, 0, 0.04);
+  --accent: #FF5A1F;     /* warm energetic orange */
+  --accent-soft: #FFE8DD;
+  --green: #1F7A3F;
+  --sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection { background: var(--ink); color: var(--bg); }
+
+img, video { display: block; max-width: 100%; }
+
+/* ====== NAV ====== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 18px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.5s ease;
+  background: rgba(250, 250, 250, 0.7);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid transparent;
+}
+
+nav.scrolled {
+  border-bottom-color: var(--line);
+}
+
+.logo {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-cta {
+  padding: 10px 18px;
+  background: var(--ink);
+  color: var(--bg) !important;
+  border-radius: 999px;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease;
+}
+
+.nav-cta:hover {
+  background: var(--accent);
+  color: var(--bg) !important;
+  transform: translateY(-1px);
+}
+
+/* ====== HERO ====== */
+.hero {
+  min-height: 100vh;
+  padding: 88px 32px 0;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 0;
+  align-items: end;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-text {
+  padding: 60px 0 100px 0;
+  max-width: 720px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeIn 0.6s ease 0.1s forwards;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='white'%3E%3Cpath d='M5 8.5L2.5 6l1-1L5 6.5 8.5 3l1 1z'/%3E%3C/svg%3E");
+  background-size: 12px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero h1 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 7vw, 5.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  margin-bottom: 32px;
+}
+
+.hero h1 .line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero h1 .line span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: slideUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero h1 .line:nth-child(1) span { animation-delay: 0.1s; }
+.hero h1 .line:nth-child(2) span { animation-delay: 0.18s; }
+.hero h1 .line:nth-child(3) span { animation-delay: 0.26s; }
+
+.hero h1 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 50ch;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 0.6s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 0.8s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 28px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  letter-spacing: -0.01em;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -10px rgba(255, 90, 31, 0.5);
+}
+
+.btn-primary svg { transition: transform 0.3s ease; }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-alt);
+  border-color: var(--ink);
+}
+
+.hero-trust {
+  display: flex;
+  gap: 32px;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  animation: fadeIn 0.8s ease 1s forwards;
+}
+
+.trust-item-h {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+
+.trust-item-h strong {
+  display: block;
+  font-size: 24px;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 2px;
+}
+
+.hero-img {
+  position: relative;
+  height: 100vh;
+  max-height: 800px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-img-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, var(--accent-soft) 0%, var(--bg) 70%);
+  opacity: 0;
+  animation: fadeIn 1.5s ease 0.4s forwards;
+}
+
+.hero-img-bg::after {
+  content: '';
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(ellipse at center bottom, rgba(255, 90, 31, 0.18) 0%, transparent 60%);
+}
+
+.hero-img img {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  opacity: 0;
+  animation: fadeInScale 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
+
+.hero-floating {
+  position: absolute;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+  box-shadow: 0 8px 30px -8px rgba(0,0,0,0.1);
+}
+
+.hero-floating .num {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.hero-floating .label { color: var(--muted); font-size: 12px; }
+
+.hero-floating-1 {
+  top: 22%;
+  left: -20px;
+  animation-delay: 1.4s;
+}
+
+.hero-floating-2 {
+  top: 50%;
+  right: 0;
+  animation-delay: 1.6s;
+}
+
+.hero-floating-3 {
+  bottom: 18%;
+  left: 0;
+  animation-delay: 1.8s;
+}
+
+@keyframes slideUp {
+  to { transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes fadeInScale {
+  to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; transform: scale(0.96); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== MARQUEE ====== */
+.marquee {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 18px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--ink);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 48px;
+  animation: marquee 40s linear infinite;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  align-items: center;
+}
+
+.marquee-track .dot {
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ====== SECTIONS ====== */
+section { padding: 120px 32px; position: relative; }
+.container { max-width: 1280px; margin: 0 auto; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.h2 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  margin-bottom: 24px;
+  max-width: 22ch;
+}
+
+.h2 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+/* ====== APPROACH ====== */
+.approach {
+  padding: 140px 32px 100px;
+  background: var(--bg);
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.approach-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.approach-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.approach-card:hover {
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-4px);
+}
+
+.approach-card:hover .card-num { color: var(--accent); }
+.approach-card:hover h3 { color: var(--bg); }
+.approach-card:hover p { color: rgba(250,250,250,0.7); }
+
+.card-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--muted-2);
+  margin-bottom: 40px;
+  transition: color 0.4s ease;
+}
+
+.approach-card h3 {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  transition: color 0.4s ease;
+}
+
+.approach-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  transition: color 0.4s ease;
+}
+
+/* ====== METHOD (NUTRITION FIRST) ====== */
+.method {
+  background: var(--bg-dark);
+  color: var(--bg);
+  padding: 140px 32px;
+  border-radius: 32px 32px 0 0;
+  margin-top: 0;
+}
+
+.method .h2 em { color: #FF7A3F; }
+
+.method-header {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: end;
+  margin-bottom: 80px;
+}
+
+.method-header .lead { color: rgba(250,250,250,0.65); }
+
+.method-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 1px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.method-step {
+  background: var(--bg-dark);
+  padding: 40px 28px 32px;
+  transition: background 0.4s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+
+.method-step:hover { background: #141414; }
+
+.method-step .step-num {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 32px;
+  letter-spacing: 0.02em;
+}
+
+.method-step h4 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.method-step p {
+  font-size: 14px;
+  color: rgba(250,250,250,0.65);
+  line-height: 1.55;
+  margin-top: auto;
+}
+
+/* ====== SHOWCASE — HERO RESULTS ====== */
+.showcase {
+  background: var(--bg-dark);
+  color: var(--bg);
+  padding: 0 32px 140px;
+}
+
+.showcase-card {
+  background: linear-gradient(135deg, #1A1A1A 0%, #0E0E0E 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 28px;
+  padding: 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.showcase-content h3 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+
+.showcase-content h3 em {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.showcase-content p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(250,250,250,0.7);
+  margin-bottom: 24px;
+}
+
+.showcase-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 24px;
+  margin-top: 32px;
+}
+
+.showcase-stat .num {
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--bg);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.showcase-stat .num em {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.showcase-stat .label {
+  font-size: 11px;
+  color: var(--muted-2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.showcase-image {
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+  background: var(--bg-alt);
+}
+
+.showcase-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ====== SPECIALTIES ====== */
+.specialties {
+  background: var(--bg);
+  padding: 140px 32px;
+}
+
+.specialties-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 64px;
+}
+
+.specialties-header .h2 { margin: 0 auto 20px; max-width: 18ch; }
+.specialties-header .lead { margin: 0 auto; }
+
+.specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.specialty {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 36px 32px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+  position: relative;
+  overflow: hidden;
+}
+
+.specialty:hover {
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-6px);
+}
+
+.specialty:hover .spec-meta { color: var(--accent); }
+.specialty:hover .spec-desc { color: rgba(250,250,250,0.65); }
+.specialty:hover .spec-arrow {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.spec-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+  transition: all 0.4s ease;
+}
+
+.specialty:hover .spec-icon {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.spec-icon svg { width: 22px; height: 22px; transition: stroke 0.4s ease; }
+.specialty:hover .spec-icon svg { stroke: var(--accent); }
+
+.spec-meta {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+  transition: color 0.4s ease;
+}
+
+.specialty h3 {
+  font-size: clamp(1.4rem, 1.8vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.spec-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-bottom: auto;
+  transition: color 0.4s ease;
+}
+
+.spec-arrow {
+  margin-top: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+}
+
+.specialty:hover .spec-arrow svg { stroke: var(--bg); }
+
+/* ====== MEET NIKKI ====== */
+.meet {
+  background: var(--bg);
+  padding: 140px 32px;
+  border-top: 1px solid var(--line);
+}
+
+.meet-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.meet h2 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); }
+
+.meet p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin-bottom: 18px;
+  max-width: 56ch;
+}
+
+.meet-pull {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2vw, 1.8rem) !important;
+  line-height: 1.3 !important;
+  color: var(--accent) !important;
+  margin: 32px 0 !important;
+  border-left: 2px solid var(--accent);
+  padding-left: 20px;
+  max-width: 38ch !important;
+}
+
+.meet-creds {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.meet-cred {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+
+.meet-cred strong {
+  display: block;
+  font-size: 24px;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 4px;
+}
+
+.meet-portrait {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--bg-alt) 100%);
+}
+
+.meet-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.meet-portrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at bottom, rgba(255,90,31,0.15) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.meet-tag {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 2;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(10px);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meet-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #4ade80;
+  border-radius: 50%;
+}
+
+/* ====== RESULTS ====== */
+.results {
+  background: var(--bg-alt);
+  padding: 140px 32px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  max-width: 1280px;
+  margin: 0 auto 60px;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.results-header .h2 { max-width: 16ch; margin-bottom: 0; }
+.results-header .lead { max-width: 38ch; }
+
+.results-stats-strip {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 24px;
+  padding: 36px 48px;
+  max-width: 1280px;
+  margin: 0 auto 40px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.rs {
+  display: flex;
+  flex-direction: column;
+}
+
+.rs-num {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.rs-num em {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.rs-label {
+  font-size: 12px;
+  color: var(--muted-2);
+  margin-top: 8px;
+  letter-spacing: -0.01em;
+}
+
+.results-gallery {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.result-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.result-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ink);
+}
+
+.result-img {
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+
+.result-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.result-card:hover .result-img img { transform: scale(1.04); }
+
+.result-meta {
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-name {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.result-name span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.result-tag {
+  font-size: 11px;
+  padding: 4px 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+/* ====== VIDEO TESTIMONIALS ====== */
+.videos {
+  background: var(--bg-dark);
+  color: var(--bg);
+  padding: 140px 32px;
+  border-radius: 32px 32px 0 0;
+  margin-top: -32px;
+  position: relative;
+  z-index: 2;
+}
+
+.videos .h2 em { color: var(--accent); }
+
+.videos-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 64px;
+}
+
+.videos-header .h2 { margin: 0 auto 20px; max-width: 22ch; }
+.videos-header .lead { color: rgba(250,250,250,0.65); margin: 0 auto; }
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.video-card {
+  position: relative;
+  aspect-ratio: 9/16;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1A1A1A;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.video-card video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-card .video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.85) 100%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.video-card.playing .video-overlay { opacity: 0; }
+
+.video-card .play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.video-card .play-btn:hover {
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.video-card.playing .play-btn { opacity: 0; pointer-events: none; }
+
+.play-btn svg {
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
+  fill: var(--ink);
+  transition: fill 0.3s ease;
+}
+
+.video-card .play-btn:hover svg { fill: white; }
+
+.video-card .v-name {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: white;
+}
+
+.video-card .v-meta {
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 2px;
+}
+
+/* ====== PROGRAMS ====== */
+.programs {
+  background: var(--bg);
+  padding: 140px 32px;
+}
+
+.programs-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 64px;
+}
+
+.programs-header .h2 { margin: 0 auto 20px; max-width: 20ch; }
+.programs-header .lead { margin: 0 auto; }
+
+.programs-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 16px;
+}
+
+.program-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 36px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.program-card.featured {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.program-card .badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.program-card .non-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.program-card h3 {
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+
+.program-card .price {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.program-card.featured .price { color: var(--accent); }
+
+.program-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.program-card.featured p { color: rgba(250,250,250,0.7); }
+
+.program-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 36px;
+  flex: 1;
+}
+
+.program-card li {
+  font-size: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.program-card.featured li { color: rgba(250,250,250,0.85); }
+
+.program-card li::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230A0A0A' stroke-width='2'%3E%3Cpath d='M3 8l3.5 3.5L13 5'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.program-card.featured li::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FF7A3F' stroke-width='2'%3E%3Cpath d='M3 8l3.5 3.5L13 5'/%3E%3C/svg%3E");
+}
+
+.program-card .pc-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+.program-card.featured .pc-cta {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.program-card .pc-cta:hover {
+  transform: translateY(-2px);
+}
+
+.program-card .pc-cta.outline {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.program-card .pc-cta.outline:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* ====== A WEEK WITH NIKKI (interactive) ====== */
+.week {
+  background: var(--bg-alt);
+  padding: 140px 32px;
+}
+
+.week-header {
+  max-width: 1280px;
+  margin: 0 auto 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+}
+
+.week-tabs {
+  max-width: 1280px;
+  margin: 0 auto 24px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.week-tab {
+  padding: 10px 20px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--ink-2);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.week-tab.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.week-tab:hover:not(.active) { background: white; }
+
+.week-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 48px 56px;
+  min-height: 320px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 56px;
+  transition: opacity 0.3s ease;
+}
+
+.week-day-info h3 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.week-day-info h3 em {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.week-day-info .day-sub {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+
+.week-items { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+
+.week-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.week-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.week-time {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+
+.week-detail h4 {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.week-detail p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ====== FAQ ====== */
+.faq {
+  background: var(--bg);
+  padding: 140px 32px;
+}
+
+.faq-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 80px;
+}
+
+.faq-list { display: flex; flex-direction: column; }
+
+.faq-item {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  cursor: pointer;
+}
+
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
+
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
+.faq-toggle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.faq-toggle::before, .faq-toggle::after {
+  content: '';
+  position: absolute;
+  background: var(--ink);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-toggle::before { width: 10px; height: 1.5px; }
+.faq-toggle::after { width: 1.5px; height: 10px; }
+
+.faq-item.open .faq-toggle { background: var(--ink); }
+.faq-item.open .faq-toggle::before, .faq-item.open .faq-toggle::after { background: var(--bg); }
+.faq-item.open .faq-toggle::after { transform: rotate(90deg); }
+
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.faq-item.open .faq-a { max-height: 240px; }
+
+.faq-a-inner {
+  padding-top: 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+/* ====== FINAL CTA ====== */
+.final {
+  background: var(--bg-dark);
+  color: var(--bg);
+  padding: 160px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px 32px 0 0;
+}
+
+.final::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center 30%, rgba(255, 90, 31, 0.18) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.final h2 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  max-width: 18ch;
+  margin: 0 auto 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.final h2 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.final p {
+  font-size: 17px;
+  color: rgba(250,250,250,0.7);
+  max-width: 50ch;
+  margin: 0 auto 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.final-cta {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 32px;
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+.final-cta:hover {
+  background: var(--accent);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+.final-secondary {
+  position: relative;
+  z-index: 2;
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--muted-2);
+}
+
+/* ====== FOOTER ====== */
+footer {
+  background: var(--bg-dark);
+  color: var(--bg);
+  padding: 60px 32px 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-grid {
+  max-width: 1280px;
+  margin: 0 auto 40px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-brand .logo {
+  color: var(--bg);
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.footer-brand p {
+  font-size: 13.5px;
+  color: rgba(250,250,250,0.6);
+  max-width: 32ch;
+  line-height: 1.5;
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(250,250,250,0.5);
+  margin-bottom: 16px;
+  letter-spacing: -0.005em;
+}
+
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.footer-col a {
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 14px;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.footer-col a:hover { opacity: 1; color: var(--accent); }
+
+.footer-bottom {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(250,250,250,0.4);
+}
+
+/* ====== SCROLL REVEAL ====== */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; gap: 0; }
+  .hero-text { padding: 40px 0 60px; }
+  .hero-img { height: 70vh; max-height: 600px; }
+  .hero-floating-1, .hero-floating-2, .hero-floating-3 { display: none; }
+  .approach-grid, .meet-grid, .week-content, .week-header,
+  .method-header, .faq-grid, .showcase-card { grid-template-columns: 1fr; gap: 40px; }
+  .specialties-grid, .programs-grid, .videos-grid { grid-template-columns: 1fr 1fr; }
+  .results-gallery { grid-template-columns: repeat(3, 1fr); }
+  .results-stats-strip { grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 28px 32px; }
+  .showcase-card { padding: 36px; }
+  .week-content { padding: 32px 28px; }
+}
+
+@media (max-width: 700px) {
+  nav { padding: 14px 20px; }
+  .nav-links li:not(:last-child) { display: none; }
+  section { padding: 80px 20px; }
+  .hero { padding: 80px 20px 0; }
+  .hero-trust { gap: 20px; flex-wrap: wrap; }
+  .approach-cards, .specialties-grid, .programs-grid, .videos-grid,
+  .footer-grid { grid-template-columns: 1fr; }
+  .method-grid { grid-template-columns: 1fr 1fr; }
+  .results-gallery { grid-template-columns: 1fr 1fr; }
+  .results-stats-strip { grid-template-columns: 1fr 1fr; padding: 24px; }
+  .meet-creds { gap: 24px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .week-content { padding: 28px 20px; }
+  .showcase-card { padding: 28px 24px; }
+  .program-card { padding: 28px 24px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====== NAV ====== -->
+<nav id="nav">
+  <a href="#" class="logo"><span class="logo-dot"></span>Coached by Nikki</a>
+  <ul class="nav-links">
+    <li><a href="#method">Method</a></li>
+    <li><a href="#specialties">Specialties</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#apply" class="nav-cta">Apply</a></li>
+  </ul>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">Now accepting February intake · 6 spots left</div>
+    <h1>
+      <span class="line"><span>Nutrition that</span></span>
+      <span class="line"><span><em>works with</em></span></span>
+      <span class="line"><span>your real life.</span></span>
+    </h1>
+    <p class="hero-sub">Personalised nutrition, lifestyle and training coaching for women who are done with diets — and ready for results that actually last.</p>
+    <div class="hero-actions">
+      <a href="#apply" class="btn-primary">
+        Start your transformation
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#programs" class="btn-secondary">See programs</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item-h"><strong>1,500+</strong>Women coached</div>
+      <div class="trust-item-h"><strong>4.9★</strong>Avg client rating</div>
+      <div class="trust-item-h"><strong>96%</strong>Sustain results past 6mo</div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="hero-img-bg"></div>
+    <img src="assets/images/hero-nikki.webp" alt="Nikitha — Coach" />
+    <div class="hero-floating hero-floating-1">
+      <span class="num">12kg</span>
+      <span class="label">avg loss<br/>6 mo program</span>
+    </div>
+    <div class="hero-floating hero-floating-2">
+      <span class="num">PCOS</span>
+      <span class="label">Specialist<br/>support</span>
+    </div>
+    <div class="hero-floating hero-floating-3">
+      <span class="num">1:1</span>
+      <span class="label">Daily WhatsApp<br/>coaching</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MARQUEE ====== -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>NUTRITION-LED COACHING</span><span class="dot"></span>
+    <span>SUSTAINABLE WEIGHT LOSS</span><span class="dot"></span>
+    <span>PCOS &amp; HORMONAL HEALTH</span><span class="dot"></span>
+    <span>POST-PARTUM RECOVERY</span><span class="dot"></span>
+    <span>LIFESTYLE COACHING</span><span class="dot"></span>
+    <span>INDIA &amp; WORLDWIDE</span><span class="dot"></span>
+    <span>NUTRITION-LED COACHING</span><span class="dot"></span>
+    <span>SUSTAINABLE WEIGHT LOSS</span><span class="dot"></span>
+    <span>PCOS &amp; HORMONAL HEALTH</span><span class="dot"></span>
+    <span>POST-PARTUM RECOVERY</span><span class="dot"></span>
+    <span>LIFESTYLE COACHING</span><span class="dot"></span>
+    <span>INDIA &amp; WORLDWIDE</span><span class="dot"></span>
+  </div>
+</div>
+
+<!-- ====== APPROACH ====== -->
+<section class="approach reveal" id="approach">
+  <div class="container approach-grid">
+    <div>
+      <div class="eyebrow">The approach</div>
+      <h2 class="h2">A diet plan you'll <em>actually keep up with.</em></h2>
+      <p class="lead">Nutrition first. Built around your body, your hormones, your food preferences and your week — not around a generic protocol someone else followed.</p>
+    </div>
+    <div class="approach-cards">
+      <div class="approach-card">
+        <div class="card-num">/ 01</div>
+        <h3>Personalised plans</h3>
+        <p>Built from your assessment — not pulled off a template. Adjusted as your body responds.</p>
+      </div>
+      <div class="approach-card">
+        <div class="card-num">/ 02</div>
+        <h3>Daily WhatsApp</h3>
+        <p>Real-time support. Eating out tonight? You text. We adjust. No two-week wait.</p>
+      </div>
+      <div class="approach-card">
+        <div class="card-num">/ 03</div>
+        <h3>No restriction</h3>
+        <p>Indian food, social meals, travel, treats. We design around your life, not against it.</p>
+      </div>
+      <div class="approach-card">
+        <div class="card-num">/ 04</div>
+        <h3>Built to last</h3>
+        <p>96% of clients sustain their results past 6 months. The plan teaches you how to do this without us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== METHOD (DARK) ====== -->
+<section class="method reveal" id="method">
+  <div class="container">
+    <div class="method-header">
+      <div>
+        <div class="eyebrow">The method</div>
+        <h2 class="h2">Four steps. <em>No quick fixes.</em></h2>
+      </div>
+      <p class="lead">Every woman moves through the same four phases — calibrated to her body, her hormones, her hours, her history.</p>
+    </div>
+    <div class="method-grid">
+      <div class="method-step">
+        <div class="step-num">01 / Assess</div>
+        <h4>Deep audit</h4>
+        <p>A structured assessment of your nutrition, lifestyle, history, cycle, energy and goals. We see the full picture before changing one variable.</p>
+      </div>
+      <div class="method-step">
+        <div class="step-num">02 / Personalise</div>
+        <h4>Built for you</h4>
+        <p>A nutrition plan and supporting routine designed around your body and your week. Walked through on a kickoff call so day one feels confident.</p>
+      </div>
+      <div class="method-step">
+        <div class="step-num">03 / Support</div>
+        <h4>Daily contact</h4>
+        <p>WhatsApp access, weekly check-ins, real-time plan tweaks based on what your body is actually doing. Never alone with it.</p>
+      </div>
+      <div class="method-step">
+        <div class="step-num">04 / Sustain</div>
+        <h4>It runs itself</h4>
+        <p>Habits compound. By the end, you understand your body, you trust your decisions, and the plan runs without us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SHOWCASE ====== -->
+<section class="showcase reveal">
+  <div class="showcase-card">
+    <div class="showcase-content">
+      <div class="eyebrow">A real result</div>
+      <h3>76kg to 60kg in <em>six months.</em> Without restriction.</h3>
+      <p>One client, one plan, one consistent six months. Real food, real life, no extreme protocols. The kind of result the program is built to repeat.</p>
+      <div class="showcase-stats">
+        <div class="showcase-stat">
+          <div class="num"><em>16kg</em></div>
+          <div class="label">Total loss</div>
+        </div>
+        <div class="showcase-stat">
+          <div class="num"><em>6mo</em></div>
+          <div class="label">Program length</div>
+        </div>
+        <div class="showcase-stat">
+          <div class="num"><em>0</em></div>
+          <div class="label">Days off plan</div>
+        </div>
+      </div>
+    </div>
+    <div class="showcase-image">
+      <img src="assets/images/result-2.webp" alt="76kg to 60kg transformation" />
+    </div>
+  </div>
+</section>
+
+<!-- ====== SPECIALTIES ====== -->
+<section class="specialties reveal" id="specialties">
+  <div class="container">
+    <div class="specialties-header">
+      <div class="eyebrow">Specialties</div>
+      <h2 class="h2">Built for what <em>most coaches skim over.</em></h2>
+      <p class="lead">Three areas of deep, repeated specialisation. If your body has any of these realities, you don't need a generic plan.</p>
+    </div>
+    <div class="specialties-grid">
+      <a href="#" class="specialty">
+        <div class="spec-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        </div>
+        <div class="spec-meta">/ 01 — Hormonal</div>
+        <h3>PCOS &amp; Hormonal Health</h3>
+        <p class="spec-desc">Insulin resistance, irregular cycles, weight that won't budge on standard plans. A protocol designed around your hormones.</p>
+        <div class="spec-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+      </a>
+      <a href="#" class="specialty">
+        <div class="spec-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><path d="M12 21s-7-4.5-7-11a5 5 0 019-3 5 5 0 019 3c0 6.5-7 11-7 11h-4z" transform="translate(-2 0)"/></svg>
+        </div>
+        <div class="spec-meta">/ 02 — Recovery</div>
+        <h3>Post-partum Coaching</h3>
+        <p class="spec-desc">Your body has done something extraordinary. Now we build it back — strength, energy, identity — at the right pace.</p>
+        <div class="spec-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+      </a>
+      <a href="#" class="specialty">
+        <div class="spec-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><path d="M3 17l4-4 3 3 7-7 4 4"/><path d="M14 9h6v6"/></svg>
+        </div>
+        <div class="spec-meta">/ 03 — Sustainable</div>
+        <h3>Sustainable Weight Loss</h3>
+        <p class="spec-desc">For the woman who has tried every diet. We work with your body's signals, not against them — so it stays off after the program.</p>
+        <div class="spec-arrow">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MEET NIKKI ====== -->
+<section class="meet reveal">
+  <div class="meet-grid">
+    <div>
+      <div class="eyebrow">Meet your coach</div>
+      <h2 class="h2">Hi, I'm <em>Nikitha.</em></h2>
+      <p>I'm a nutrition, lifestyle and weight loss coach helping women build sustainable health — without restriction, burnout or the next miracle protocol.</p>
+      <p>Through personalised nutrition, intelligent training and mindset work, I support women navigating PCOS, post-partum and sustainable weight loss. Evidence-based, deeply individual, and designed to fit a real life with real demands.</p>
+      <p class="meet-pull">My job isn't to give you a perfect plan. It's to help you build a body and a routine that hold up when life gets messy.</p>
+      <div class="meet-creds">
+        <div class="meet-cred"><strong>1,500+</strong>Women coached</div>
+        <div class="meet-cred"><strong>5 yrs</strong>1:1 practice</div>
+        <div class="meet-cred"><strong>Bangalore</strong>Working globally</div>
+      </div>
+    </div>
+    <div class="meet-portrait">
+      <span class="meet-tag">Now accepting clients</span>
+      <img src="assets/images/hero-nikki.webp" alt="Nikitha Akkara" />
+    </div>
+  </div>
+</section>
+
+<!-- ====== RESULTS ====== -->
+<section class="results reveal" id="results">
+  <div class="results-header">
+    <div>
+      <div class="eyebrow">Results</div>
+      <h2 class="h2">1,500+ women. <em>Real change.</em></h2>
+    </div>
+    <p class="lead">No filters, no fasted-and-flexed before-and-afters. Real women, real timelines, real food.</p>
+  </div>
+  <div class="results-stats-strip">
+    <div class="rs"><div class="rs-num"><em>1,500+</em></div><div class="rs-label">Women coached</div></div>
+    <div class="rs"><div class="rs-num"><em>96%</em></div><div class="rs-label">Sustain past 6mo</div></div>
+    <div class="rs"><div class="rs-num"><em>12kg</em></div><div class="rs-label">Avg loss · 6mo</div></div>
+    <div class="rs"><div class="rs-num"><em>4.9★</em></div><div class="rs-label">Client rating</div></div>
+  </div>
+  <div class="results-gallery">
+    <div class="result-card">
+      <div class="result-img"><img src="assets/images/result-1.webp" alt="Transformation" /></div>
+      <div class="result-meta"><div class="result-name">Anonymous<span>Sustainable loss</span></div><span class="result-tag">−12kg</span></div>
+    </div>
+    <div class="result-card">
+      <div class="result-img"><img src="assets/images/result-2.webp" alt="Transformation" /></div>
+      <div class="result-meta"><div class="result-name">Anonymous<span>76kg → 60kg</span></div><span class="result-tag">−16kg</span></div>
+    </div>
+    <div class="result-card">
+      <div class="result-img"><img src="assets/images/result-3.webp" alt="Transformation" /></div>
+      <div class="result-meta"><div class="result-name">Anonymous<span>Body recomposition</span></div><span class="result-tag">Recomp</span></div>
+    </div>
+    <div class="result-card">
+      <div class="result-img"><img src="assets/images/result-4.webp" alt="Transformation" /></div>
+      <div class="result-meta"><div class="result-name">Anonymous<span>Sustainable loss</span></div><span class="result-tag">−10kg</span></div>
+    </div>
+    <div class="result-card">
+      <div class="result-img"><img src="assets/images/result-5.webp" alt="Transformation" /></div>
+      <div class="result-meta"><div class="result-name">Anonymous<span>3-month progression</span></div><span class="result-tag">3 mo</span></div>
+    </div>
+    <div class="result-card">
+      <div class="result-img"><img src="assets/images/result-6.webp" alt="Transformation" /></div>
+      <div class="result-meta"><div class="result-name">Anonymous<span>Post-partum recovery</span></div><span class="result-tag">Postpartum</span></div>
+    </div>
+    <div class="result-card">
+      <div class="result-img"><img src="assets/images/result-7.webp" alt="Transformation" /></div>
+      <div class="result-meta"><div class="result-name">Anonymous<span>PCOS protocol</span></div><span class="result-tag">PCOS</span></div>
+    </div>
+    <div class="result-card">
+      <div class="result-img"><img src="assets/images/result-8.webp" alt="Transformation" /></div>
+      <div class="result-meta"><div class="result-name">Anonymous<span>Lifestyle reset</span></div><span class="result-tag">Reset</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== VIDEO TESTIMONIALS ====== -->
+<section class="videos reveal">
+  <div class="videos-header">
+    <div class="eyebrow">In their words</div>
+    <h2 class="h2">From the women <em>who lived it.</em></h2>
+    <p class="lead">Real video stories from real clients. No scripts. Tap to play.</p>
+  </div>
+  <div class="videos-grid">
+    <div class="video-card" data-video="vidya">
+      <video preload="metadata" poster="assets/videos/vidya-poster.jpg" playsinline>
+        <source src="assets/videos/vidya.mp4" type="video/mp4">
+      </video>
+      <button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></button>
+      <div class="video-overlay">
+        <div class="v-name">Vidya M.</div>
+        <div class="v-meta">PCOS reversal · 9 month program</div>
+      </div>
+    </div>
+    <div class="video-card" data-video="anusha">
+      <video preload="metadata" poster="assets/videos/anusha-poster.jpg" playsinline>
+        <source src="assets/videos/anusha.mp4" type="video/mp4">
+      </video>
+      <button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></button>
+      <div class="video-overlay">
+        <div class="v-name">Anusha</div>
+        <div class="v-meta">Sustainable weight loss</div>
+      </div>
+    </div>
+    <div class="video-card" data-video="shilpa">
+      <video preload="metadata" poster="assets/videos/shilpa-poster.jpg" playsinline>
+        <source src="assets/videos/shilpa.mp4" type="video/mp4">
+      </video>
+      <button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></button>
+      <div class="video-overlay">
+        <div class="v-name">Shilpa</div>
+        <div class="v-meta">Post-partum recovery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROGRAMS ====== -->
+<section class="programs reveal" id="programs">
+  <div class="container">
+    <div class="programs-header">
+      <div class="eyebrow">The programs</div>
+      <h2 class="h2">Three ways <em>to work together.</em></h2>
+      <p class="lead">Nutrition-led, scaled to how much support you actually need.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card featured">
+        <span class="badge">Most popular</span>
+        <h3>The Transformation</h3>
+        <div class="price">3 or 6 months · Investment shared on call</div>
+        <p>The flagship 1:1 program. Fully personalised nutrition, training and lifestyle coaching with daily WhatsApp support and weekly check-ins.</p>
+        <ul>
+          <li>Personalised nutrition plan</li>
+          <li>Custom training program</li>
+          <li>Daily WhatsApp coaching</li>
+          <li>Weekly check-ins &amp; adjustments</li>
+          <li>PCOS / post-partum specialism</li>
+          <li>Mindset &amp; lifestyle coaching</li>
+        </ul>
+        <a href="#apply" class="pc-cta">Apply for coaching <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+      </div>
+      <div class="program-card">
+        <span class="non-badge">Self-led</span>
+        <h3>One-Time Nutrition Plan</h3>
+        <div class="price">From ₹8,000 one-time</div>
+        <p>A one-off, science-backed nutrition plan built to your goals and lifestyle. For self-motivated women who don't need ongoing support.</p>
+        <ul>
+          <li>Personalised plan</li>
+          <li>Recipes &amp; meal structure</li>
+          <li>Portion guidance</li>
+          <li>No ongoing check-ins</li>
+        </ul>
+        <a href="#apply" class="pc-cta outline">Get the plan</a>
+      </div>
+      <div class="program-card">
+        <span class="non-badge">Training only</span>
+        <h3>Custom Workout Program</h3>
+        <div class="price">From ₹12,000 / month</div>
+        <p>A structured training program built to your level, equipment and goals. For women who have nutrition handled and want a smarter plan.</p>
+        <ul>
+          <li>Custom training</li>
+          <li>Equipment-flexible</li>
+          <li>Progressive overload</li>
+          <li>Form library</li>
+        </ul>
+        <a href="#apply" class="pc-cta outline">Start training</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== A WEEK WITH NIKKI ====== -->
+<section class="week reveal">
+  <div class="week-header">
+    <div>
+      <div class="eyebrow">Inside the program</div>
+      <h2 class="h2">A week <em>with Nikki.</em></h2>
+    </div>
+    <p class="lead">What 1:1 coaching actually looks like in real time. No mystery, no over-promise. Tap through the week.</p>
+  </div>
+  <div class="week-tabs" id="weekTabs">
+    <button class="week-tab active" data-day="mon">Monday</button>
+    <button class="week-tab" data-day="tue">Tuesday</button>
+    <button class="week-tab" data-day="wed">Wednesday</button>
+    <button class="week-tab" data-day="thu">Thursday</button>
+    <button class="week-tab" data-day="fri">Friday</button>
+    <button class="week-tab" data-day="sat">Saturday</button>
+    <button class="week-tab" data-day="sun">Sunday</button>
+  </div>
+  <div class="week-content" id="weekContent"></div>
+</section>
+
+<!-- ====== FAQ ====== -->
+<section class="faq reveal">
+  <div class="faq-grid">
+    <div>
+      <div class="eyebrow">Common questions</div>
+      <h2 class="h2">The <em>real</em> answers.</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item open">
+        <div class="faq-q">How do I get started?<div class="faq-toggle"></div></div>
+        <div class="faq-a"><div class="faq-a-inner">Apply through the form. We'll review your application, set up a discovery call, and if we're a good fit, walk you through onboarding and your first plan.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What does coaching cost?<div class="faq-toggle"></div></div>
+        <div class="faq-a"><div class="faq-a-inner">The flagship 1:1 transformation is shared on the discovery call once we know your scope. The standalone workout plan starts at ₹12,000/mo and the one-time nutrition plan from ₹8,000.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are the plans really customised?<div class="faq-toggle"></div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Every plan is built from your assessment — preferences, restrictions, schedule, hormones, training history. We adjust as your body responds, not on a fixed monthly cycle.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you work with vegetarians and Indian diets?<div class="faq-toggle"></div></div>
+        <div class="faq-a"><div class="faq-a-inner">Always. Most of my clients eat predominantly vegetarian or Indian diets and we build the plan around that — not around generic Western templates.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How much time per week?<div class="faq-toggle"></div></div>
+        <div class="faq-a"><div class="faq-a-inner">Typically 3–4 training sessions of 45–60 minutes, plus check-ins via WhatsApp. The plan is built around your week, not the other way around.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I need a gym?<div class="faq-toggle"></div></div>
+        <div class="faq-a"><div class="faq-a-inner">No. We design around what you have access to — gym, home, dumbbells, bodyweight. The progression matters more than the equipment.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do we speak before I sign up?<div class="faq-toggle"></div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Every program starts with a discovery call so you can ask anything, and so I can make sure I'm the right coach for what you actually need.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FINAL CTA ====== -->
+<section class="final" id="apply">
+  <h2>The <em>last</em> coach you'll ever need.</h2>
+  <p>February intake is open with 6 spots remaining. Apply in 2 minutes. We'll be in touch within 48 hours.</p>
+  <a href="mailto:coachedbynikki19@gmail.com" class="final-cta">
+    Apply for coaching
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="final-secondary">Or message on WhatsApp · +91 81473 09861</div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><span class="logo-dot"></span>Coached by Nikki</div>
+      <p>A coaching practice for women who want a body and a life that hold up — beyond the next program.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Site</h4>
+      <ul>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#specialties">Specialties</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#results">Results</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:coachedbynikki19@gmail.com">coachedbynikki19@gmail.com</a></li>
+        <li><a href="tel:+918147309861">+91 81473 09861</a></li>
+        <li><a href="#">Bangalore · Worldwide</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Nikitha Akkara. All rights reserved.</div>
+    <div><a href="#" style="color: inherit; text-decoration: none;">Terms &amp; Conditions</a></div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll state
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// Reveal on scroll
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// FAQ
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// Video play / pause
+document.querySelectorAll('.video-card').forEach(card => {
+  const video = card.querySelector('video');
+  const playBtn = card.querySelector('.play-btn');
+  
+  const togglePlay = () => {
+    // Pause others
+    document.querySelectorAll('.video-card').forEach(c => {
+      if (c !== card) {
+        c.classList.remove('playing');
+        c.querySelector('video').pause();
+      }
+    });
+    if (video.paused) {
+      video.play();
+      card.classList.add('playing');
+    } else {
+      video.pause();
+      card.classList.remove('playing');
+    }
+  };
+  
+  playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+  video.addEventListener('click', togglePlay);
+  video.addEventListener('pause', () => card.classList.remove('playing'));
+  video.addEventListener('ended', () => card.classList.remove('playing'));
+});
+
+// Week content
+const weekData = {
+  mon: { label: 'Monday', sub: 'Plan kickoff', items: [
+    { time: '7:30am', title: 'Morning check-in', desc: 'Quick voice note from me with your week\'s focus and any plan tweaks based on the weekend.' },
+    { time: '12:30pm', title: 'Lunch reminder', desc: 'A nudge with portion guidance for whatever you\'re eating today — restaurant, leftovers, anything.' },
+    { time: '6:00pm', title: 'Strength session', desc: 'Lower-body strength. Detailed video walkthroughs of every movement. Log it, send it back.' }
+  ]},
+  tue: { label: 'Tuesday', sub: 'Pattern building', items: [
+    { time: '8:00am', title: 'Sleep + cycle log', desc: 'You log how you slept, where you are in your cycle, energy out of 10. Two minutes, total.' },
+    { time: '1:00pm', title: 'Recipe drop', desc: 'A simple, fast recipe matched to your plan. Saved in your client portal so you can come back to it.' },
+    { time: '7:00pm', title: 'Mobility + walk', desc: 'No formal training today — 25 min walk, 10 min mobility. Recovery matters as much as the work.' }
+  ]},
+  wed: { label: 'Wednesday', sub: 'Mid-week reset', items: [
+    { time: '9:00am', title: 'Mid-week check-in', desc: '15-min call. We talk through what\'s working, what\'s not, and what we\'re adjusting before the weekend.' },
+    { time: '5:30pm', title: 'Upper-body strength', desc: 'Push-pull session. Programmed to progress from last week — small jumps, sustainably.' },
+    { time: '9:00pm', title: 'Reflection prompt', desc: 'A single mindset prompt — three sentences. Builds the awareness most plans skip entirely.' }
+  ]},
+  thu: { label: 'Thursday', sub: 'Real-life test', items: [
+    { time: '10:00am', title: 'Eating-out playbook', desc: 'You\'re going out tonight. We pre-game it: menu, portions, what to skip, what to enjoy.' },
+    { time: '4:00pm', title: 'Pre-dinner check', desc: 'Quick WhatsApp before the dinner. You go in calm, with a plan, not anxious.' },
+    { time: '11:00pm', title: 'Post-dinner debrief', desc: 'No guilt, no judgment — just data. We use it to refine next time.' }
+  ]},
+  fri: { label: 'Friday', sub: 'Strength day', items: [
+    { time: '7:30am', title: 'Energy snapshot', desc: 'Quick read on the week — sleep, training quality, food, mood. Frames the weekend.' },
+    { time: '12:00pm', title: 'Full-body strength', desc: 'The big one. Programmed to push you a little further than last Friday.' },
+    { time: '8:00pm', title: 'Weekend prep', desc: 'A plan for the weekend that\'s flexible, not restrictive. Built around what you\'ve actually got on.' }
+  ]},
+  sat: { label: 'Saturday', sub: 'Real life', items: [
+    { time: 'Anytime', title: 'Optional movement', desc: 'A long walk, a yoga class, a hike — whatever you actually enjoy. Movement, not punishment.' },
+    { time: 'Evening', title: 'Eating out / social', desc: 'Built into the plan from the start. You don\'t need to skip it. You just need to not panic about it.' }
+  ]},
+  sun: { label: 'Sunday', sub: 'Reset for the week', items: [
+    { time: '10:00am', title: 'Weekly review', desc: 'You log a few honest numbers. I review them Monday morning and adjust your plan accordingly.' },
+    { time: '4:00pm', title: 'Light prep', desc: 'A short prep window — not a 4-hour batch cook. We design it so the week runs without willpower.' },
+    { time: '8:00pm', title: 'Wind-down', desc: 'No tracking, no logging. Sunday evenings are off. Sustainable means sustainable.' }
+  ]}
+};
+
+const weekContent = document.getElementById('weekContent');
+const weekTabs = document.querySelectorAll('.week-tab');
+
+function renderWeek(day) {
+  const d = weekData[day];
+  weekContent.style.opacity = '0';
+  setTimeout(() => {
+    weekContent.innerHTML = `
+      <div class="week-day-info">
+        <h3><em>${d.label}</em></h3>
+        <div class="day-sub">${d.sub}</div>
+      </div>
+      <ul class="week-items">
+        ${d.items.map(i => `<li class="week-item"><div class="week-time">${i.time}</div><div class="week-detail"><h4>${i.title}</h4><p>${i.desc}</p></div></li>`).join('')}
+      </ul>
+    `;
+    weekContent.style.opacity = '1';
+  }, 200);
+}
+
+renderWeek('mon');
+
+weekTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    weekTabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderWeek(tab.dataset.day);
+  });
+});
+</script>
+
+</body>
+</html>
